@@ -1,0 +1,36 @@
+{
+  "entities": {
+    "Room": {
+      "title": "Room",
+      "description": "A game room for 100 Latinos Dicen",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "description": "6-character room code" },
+        "hostId": { "type": "string", "description": "UID of the room creator" },
+        "status": { "type": "string", "enum": ["waiting", "playing", "finished"] },
+        "phase": { "type": "string", "enum": ["faceoff", "main"] },
+        "buzzerWinner": { "type": ["string", "null"] },
+        "currentRound": { "type": "integer" },
+        "team1Score": { "type": "integer" },
+        "team2Score": { "type": "integer" },
+        "roundPool": { "type": "integer" },
+        "strikes": { "type": "integer" },
+        "revealedIndices": { "type": "array", "items": { "type": "integer" } },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "turnStartedAt": { "type": "string", "format": "date-time" },
+        "members": { "type": "array", "items": { "type": "string" } },
+        "currentTeam": { "type": "integer", "enum": [1, 2] },
+        "isStealAttempt": { "type": "boolean" },
+        "team1Draft": { "type": "string" },
+        "team2Draft": { "type": "string" }
+      },
+      "required": ["code", "hostId", "status", "phase", "currentRound", "team1Score", "team2Score", "roundPool", "strikes", "revealedIndices", "members", "currentTeam", "isStealAttempt"]
+    }
+  },
+  "firestore": {
+    "rooms/{roomId}": {
+      "schema": "Room",
+      "description": "Collection of game rooms"
+    }
+  }
+}
